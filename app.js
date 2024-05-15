@@ -1,7 +1,8 @@
 const form = document.getElementById("mealForm");
 const list = document.getElementById("mealList");
 const totalEl = document.getElementById("totalCalories");
-let meals = [];
+let meals = JSON.parse(localStorage.getItem("meals") || "[]");
+function save() { localStorage.setItem("meals", JSON.stringify(meals)); }
 
 function render() {
   list.innerHTML = meals.map((m, i) => `
@@ -15,6 +16,7 @@ function render() {
 
 window.removeMeal = function (index) {
   meals.splice(index, 1);
+  save();
   render();
 };
 
@@ -24,6 +26,9 @@ form.addEventListener("submit", (e) => {
   const calories = parseInt(document.getElementById("foodCalories").value, 10);
   if (!name || isNaN(calories)) return;
   meals.push({ name, calories });
+  save();
   form.reset();
   render();
 });
+
+render();
