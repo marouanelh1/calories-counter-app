@@ -9,7 +9,8 @@
 <body>
   <div class="app">
     <h1>Calories Counter</h1>
-    <div class="total">Total: <span id="totalCalories">0</span> kcal</div>
+    <div class="total">Total: <span id="totalCalories">0</span> / <input type="number" id="goalInput" class="goal-input" min="100" step="50"> kcal</div>
+    <div class="progress-bg"><div id="progressFill" class="progress-fill"></div></div>
     <form id="mealForm">
       <input type="text" id="foodName" placeholder="Meal name" required>
       <input type="number" id="foodCalories" placeholder="Calories" min="1" required>

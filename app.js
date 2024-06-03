@@ -1,6 +1,10 @@
 const form = document.getElementById("mealForm");
 const list = document.getElementById("mealList");
 const totalEl = document.getElementById("totalCalories");
+const goalInput = document.getElementById("goalInput");
+const progressFill = document.getElementById("progressFill");
+let goal = parseInt(localStorage.getItem("calorie-goal") || "2000", 10);
+goalInput.value = goal;
 let meals = JSON.parse(localStorage.getItem("meals") || "[]");
 function save() { localStorage.setItem("meals", JSON.stringify(meals)); }
 
@@ -12,6 +16,9 @@ function render() {
     </li>`).join("");
   const total = meals.reduce((sum, m) => sum + m.calories, 0);
   totalEl.textContent = total;
+  const pct = Math.min(100, Math.round((total / Math.max(goal, 1)) * 100));
+  progressFill.style.width = pct + "%";
+  progressFill.classList.toggle("over", total > goal);
 }
 
 window.removeMeal = function (index) {
@@ -32,3 +39,12 @@ form.addEventListener("submit", (e) => {
 });
 
 render();
+
+goalInput.addEventListener("change", () => {
+  const val = parseInt(goalInput.value, 10);
+  if (val > 0) {
+    goal = val;
+    localStorage.setItem("calorie-goal", String(goal));
+    render();
+  }
+});

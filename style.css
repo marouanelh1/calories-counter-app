@@ -10,3 +10,7 @@ li { display: flex; justify-content: space-between; align-items: center; gap: 8p
 .delete-btn { background: #d32f2f; padding: 4px 8px; font-size: 0.82rem; }
 .edit-btn { background: #1976d2; padding: 4px 8px; font-size: 0.82rem; }
 .actions { display: flex; gap: 4px; }
+.goal-input { width: 76px; min-width: 0; flex: none; padding: 4px 6px; font-weight: 700; }
+.progress-bg { background: #e0e0e0; height: 10px; border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
+.progress-fill { background: #2e7d32; height: 100%; width: 0%; transition: width 0.25s ease; }
+.progress-fill.over { background: #d32f2f; }
