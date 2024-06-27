@@ -11,7 +11,7 @@ function save() { localStorage.setItem("meals", JSON.stringify(meals)); }
 function render() {
   list.innerHTML = meals.map((m, i) => `
     <li>
-      <span>${m.name} - <strong>${m.calories} kcal</strong></span>
+      <span>${m.name} - <strong>${m.calories} kcal</strong><span class="tag">${m.category || "snack"}</span></span>
       <button class="delete-btn" onclick="removeMeal(${i})">X</button>
     </li>`).join("");
   const total = meals.reduce((sum, m) => sum + m.calories, 0);
@@ -32,7 +32,8 @@ form.addEventListener("submit", (e) => {
   const name = document.getElementById("foodName").value.trim();
   const calories = parseInt(document.getElementById("foodCalories").value, 10);
   if (!name || isNaN(calories)) return;
-  meals.push({ name, calories });
+  const category = document.getElementById("foodCategory").value;
+  meals.push({ name, calories, category });
   save();
   form.reset();
   render();
