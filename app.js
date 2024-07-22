@@ -6,13 +6,22 @@ const progressFill = document.getElementById("progressFill");
 let goal = parseInt(localStorage.getItem("calorie-goal") || "2000", 10);
 goalInput.value = goal;
 let meals = JSON.parse(localStorage.getItem("meals") || "[]");
+let editIndex = -1;
+const filterSelect = document.getElementById("filterCategory");
+const submitBtn = form.querySelector("button[type=submit]");
 function save() { localStorage.setItem("meals", JSON.stringify(meals)); }
 
 function render() {
-  list.innerHTML = meals.map((m, i) => `
+  const filter = filterSelect ? filterSelect.value : "all";
+  list.innerHTML = meals.map((m, i) => ({ m, i }))
+    .filter(({ m }) => filter === "all" || (m.category || "snack") === filter)
+    .map(({ m, i }) => `
     <li>
       <span>${m.name} - <strong>${m.calories} kcal</strong><span class="tag">${m.category || "snack"}</span></span>
-      <button class="delete-btn" onclick="removeMeal(${i})">X</button>
+      <div class="actions">
+        <button class="edit-btn" type="button" onclick="editMeal(${i})">Edit</button>
+        <button class="delete-btn" type="button" onclick="removeMeal(${i})">X</button>
+      </div>
     </li>`).join("");
   const total = meals.reduce((sum, m) => sum + m.calories, 0);
   totalEl.textContent = total;
@@ -33,7 +42,13 @@ form.addEventListener("submit", (e) => {
   const calories = parseInt(document.getElementById("foodCalories").value, 10);
   if (!name || isNaN(calories)) return;
   const category = document.getElementById("foodCategory").value;
-  meals.push({ name, calories, category });
+  if (editIndex >= 0) {
+    meals[editIndex] = { name, calories, category };
+    editIndex = -1;
+    submitBtn.textContent = "Add";
+  } else {
+    meals.push({ name, calories, category });
+  }
   save();
   form.reset();
   render();
@@ -49,3 +64,13 @@ goalInput.addEventListener("change", () => {
     render();
   }
 });
+
+window.editMeal = function (index) {
+  const m = meals[index];
+  document.getElementById("foodName").value = m.name;
+  document.getElementById("foodCalories").value = m.calories;
+  document.getElementById("foodCategory").value = m.category || "snack";
+  editIndex = index;
+  submitBtn.textContent = "Update";
+};
+filterSelect.addEventListener("change", render);
