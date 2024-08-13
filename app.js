@@ -74,3 +74,13 @@ window.editMeal = function (index) {
   submitBtn.textContent = "Update";
 };
 filterSelect.addEventListener("change", render);
+
+document.getElementById("clearBtn").addEventListener("click", () => {
+  if (meals.length > 0 && confirm("Clear all logged meals for today?")) {
+    meals = [];
+    editIndex = -1;
+    submitBtn.textContent = "Add";
+    save();
+    render();
+  }
+});
