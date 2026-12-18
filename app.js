@@ -72,6 +72,8 @@ goalInput.addEventListener("change", () => {
     goal = val;
     localStorage.setItem("calorie-goal", String(goal));
     render();
+  } else {
+    goalInput.value = goal;
   }
 });
 
