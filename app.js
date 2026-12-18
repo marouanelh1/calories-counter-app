@@ -22,8 +22,8 @@ function render() {
     <li>
       <span>${escapeHtml(m.name)} - <strong>${m.calories} kcal</strong><span class="tag">${escapeHtml(m.category || "snack")}</span></span>
       <div class="actions">
-        <button class="edit-btn" type="button" onclick="editMeal(${i})">Edit</button>
-        <button class="delete-btn" type="button" onclick="removeMeal(${i})">X</button>
+        <button class="edit-btn" type="button" onclick="editMeal(${i})" aria-label="Edit ${escapeHtml(m.name)}">Edit</button>
+        <button class="delete-btn" type="button" onclick="removeMeal(${i})" aria-label="Delete ${escapeHtml(m.name)}">X</button>
       </div>
     </li>`).join("");
   const total = meals.reduce((sum, m) => sum + m.calories, 0);

@@ -9,12 +9,12 @@
 <body>
   <div class="app">
     <h1>CALORY</h1>
-    <div class="total">Total: <span id="totalCalories">0</span> / <input type="number" id="goalInput" class="goal-input" min="100" step="50"> kcal</div>
+    <div class="total">Total: <span id="totalCalories">0</span> / <input type="number" id="goalInput" class="goal-input" min="100" step="50" aria-label="Daily calorie goal"> kcal</div>
     <div class="progress-bg"><div id="progressFill" class="progress-fill"></div></div>
     <form id="mealForm">
-      <input type="text" id="foodName" placeholder="Meal name" required>
-      <input type="number" id="foodCalories" placeholder="Calories" min="1" required>
-      <select id="foodCategory">
+      <input type="text" id="foodName" placeholder="Meal name" aria-label="Meal name" required>
+      <input type="number" id="foodCalories" placeholder="Calories" min="1" aria-label="Calories" required>
+      <select id="foodCategory" aria-label="Meal category">
         <option value="breakfast">Breakfast</option>
         <option value="lunch">Lunch</option>
         <option value="dinner">Dinner</option>
