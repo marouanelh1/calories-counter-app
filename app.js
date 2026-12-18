@@ -9,6 +9,9 @@ let meals = JSON.parse(localStorage.getItem("meals") || "[]");
 let editIndex = -1;
 const filterSelect = document.getElementById("filterCategory");
 const submitBtn = form.querySelector("button[type=submit]");
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+}
 function save() { localStorage.setItem("meals", JSON.stringify(meals)); }
 
 function render() {
@@ -17,7 +20,7 @@ function render() {
     .filter(({ m }) => filter === "all" || (m.category || "snack") === filter)
     .map(({ m, i }) => `
     <li>
-      <span>${m.name} - <strong>${m.calories} kcal</strong><span class="tag">${m.category || "snack"}</span></span>
+      <span>${escapeHtml(m.name)} - <strong>${m.calories} kcal</strong><span class="tag">${escapeHtml(m.category || "snack")}</span></span>
       <div class="actions">
         <button class="edit-btn" type="button" onclick="editMeal(${i})">Edit</button>
         <button class="delete-btn" type="button" onclick="removeMeal(${i})">X</button>
@@ -32,6 +35,13 @@ function render() {
 
 window.removeMeal = function (index) {
   meals.splice(index, 1);
+  if (editIndex === index) {
+    editIndex = -1;
+    submitBtn.textContent = "Add";
+    form.reset();
+  } else if (editIndex > index) {
+    editIndex--;
+  }
   save();
   render();
 };
