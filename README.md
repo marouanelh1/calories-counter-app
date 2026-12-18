@@ -1,4 +1,4 @@
-# Calories Counter App
+# CALORY
 
 A browser-based daily meal and calorie tracker with zero backend required.
 
